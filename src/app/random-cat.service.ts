@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { CatFactService } from './cat-fact.service';
 import { CatPicService } from './cat-pic.service';
 
-import { Observable, BehaviorSubject, of, map } from 'rxjs';
+import { Observable, BehaviorSubject, map } from 'rxjs';
 import { Cat } from './cat';
 
 export interface PicOrFact {
@@ -23,7 +23,7 @@ export class RandomCatService {
 
   genericCatData(): Cat {
     return {
-      pictureBlob: new Blob(),
+      pictureUrl: "",
       stats: {
         strength: 0,
         loudness: 0
@@ -40,10 +40,10 @@ export class RandomCatService {
 
     if (retreivePic) {
       this.catPicService.getNewPic().pipe(
-        map((picData: Blob) => {
+        map((picUrl: string) => {
           this.picOrFact$.next({
             cat: {
-              pictureBlob: picData,
+              pictureUrl: picUrl,
               stats: {
                 strength: Math.ceil(Math.random() * 100),
                 loudness: Math.ceil(Math.random() * 100)

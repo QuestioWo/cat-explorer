@@ -4,11 +4,6 @@ export interface Stats {
 }
 
 export interface Cat {
-  pictureBlob: Blob;
+  pictureUrl: string;
   stats: Stats;
 };
-
-export interface Base64Cat {
-  pictureBase64: string;
-  stats: Stats;
-}

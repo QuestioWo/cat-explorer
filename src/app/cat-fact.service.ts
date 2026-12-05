@@ -3,7 +3,8 @@ import { HttpClient } from '@angular/common/http';
 import { Observable, map } from 'rxjs';
 
 interface CatFactREST {
-  data: string[];
+  fact: string;
+  length: number;
 }
 
 @Injectable({
@@ -13,8 +14,8 @@ export class CatFactService {
   constructor(private http: HttpClient) { }
 
   getNewFact(): Observable<string> {
-    return this.http.get<CatFactREST>("https://meowfacts.herokuapp.com").pipe(
-      map((d: CatFactREST) => { return d.data[0]; })
+    return this.http.get<CatFactREST>("https://catfact.ninja/fact").pipe(
+      map((d: CatFactREST) => { return d.fact; })
     );
   }
 }

@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 
 import { PicOrFact, RandomCatService } from '../random-cat.service';
-import { Observable, map } from 'rxjs';
+import { Observable } from 'rxjs';
 
 @Component({
   selector: 'app-random-cat-encounter',
@@ -17,7 +17,4 @@ export class RandomCatEncounterComponent {
     this.picOrFact$ = this.randomCatService.getCurrentFactOrPic();
   }
 
-  getCatPictureBlob(): Observable<Blob> {
-    return this.picOrFact$.pipe(map(p => p.cat.pictureBlob));
-  }
 }
