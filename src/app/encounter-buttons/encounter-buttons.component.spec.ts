@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 
 import { EncounterButtonsComponent } from './encounter-buttons.component';
 
@@ -8,7 +9,8 @@ describe('EncounterButtonsComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [EncounterButtonsComponent]
+      declarations: [EncounterButtonsComponent],
+      imports: [HttpClientTestingModule]
     });
     fixture = TestBed.createComponent(EncounterButtonsComponent);
     component = fixture.componentInstance;
